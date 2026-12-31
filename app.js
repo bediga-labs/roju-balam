@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '0.1.1';
+const VERSION = '0.2.0';
 const T = {
   app: ['Roju Balam', 'రోజూ బలం'], tag: ['Food, stomach and sleep, every day', 'రోజూ 1 నిమిషం: తిండి, కడుపు, నిద్ర'],
   today: ['Today', 'ఈరోజు'], week: ['My week', 'నా వారం'], more: ['More', 'మరిన్ని'], yesterday: ['Yesterday', 'నిన్న'],
