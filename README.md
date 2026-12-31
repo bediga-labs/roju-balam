@@ -1,4 +1,4 @@
-# Roju Balam · రోజూ బలం
+# RojuBalam · రోజూ బలం
 A free 1-minute daily diary for Indian food, stomach and sleep, in Telugu and English. After 7 days it shows patterns, such as how your stomach felt on days with milk and days without.
 
 - 85 common Telugu home and street foods, with calorie **ranges**

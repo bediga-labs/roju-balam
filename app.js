@@ -1,7 +1,7 @@
 'use strict';
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const T = {
-  app: ['Roju Balam', 'రోజూ బలం'], tag: ['Food, stomach and sleep, every day', 'రోజూ 1 నిమిషం: తిండి, కడుపు, నిద్ర'],
+  app: ['RojuBalam', 'రోజూ బలం'], tag: ['Sleep. Eat. Move. Every day.', 'నిద్ర. తిండి. వ్యాయామం. ప్రతిరోజూ.'],
   today: ['Today', 'ఈరోజు'], week: ['My week', 'నా వారం'], more: ['More', 'మరిన్ని'], yesterday: ['Yesterday', 'నిన్న'],
   hi: ['Know your stomach', 'మీ కడుపును తెలుసుకోండి'],
   intro: ['Each day, tap what you ate, how your stomach felt and how long you slept. After 7 days, see your patterns.', 'రోజూ ఏం తిన్నారు, కడుపు ఎలా ఉంది, ఎంత నిద్రపోయారో నొక్కండి. 7 రోజుల తర్వాత మీ అలవాట్లు కనిపిస్తాయి.'],
@@ -27,9 +27,9 @@ const T = {
   share: ['Share my 7 days with a doctor', 'నా 7 రోజుల వివరాలు డాక్టర్‌కు పంపండి'], fbq: ['How is this app?', 'ఈ యాప్ ఎలా ఉంది?'], r3: ['Love it', 'చాలా నచ్చింది'], r2: ['Okay', 'పర్వాలేదు'], r1: ['Hard to use', 'కష్టంగా ఉంది'], fbwhat: ['What should we fix first?', 'ముందు ఏం మార్చాలి?'],
   food: ['A food is missing', 'ఒక వంట లేదు'], telugu: ['Telugu is wrong', 'తెలుగు తప్పుగా ఉంది'], scan: ['I want food scan', 'ఫుడ్ స్కాన్ కావాలి'], slow: ['Too many taps', 'ఎక్కువ నొక్కాల్సి వస్తోంది'], bug: ['Something broke', 'ఏదో పనిచేయలేదు'],
   fbph: ['Type here (optional)', 'ఇక్కడ రాయండి (ఐచ్ఛికం)'], send: ['Send', 'పంపండి'], sendwa: ['Send on WhatsApp', 'వాట్సాప్‌లో పంపండి'], thanks: ['Thank you! We read every message.', 'ధన్యవాదాలు! ప్రతి సందేశం చదువుతాం.'], notsent: ['Not sent. Check your internet and try again.', 'వెళ్లలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.'], others: ['Share another way', 'వేరే విధంగా పంపండి'],
-  invite: ['Send this app on WhatsApp', 'ఈ యాప్‌ను వాట్సాప్‌లో పంపండి'], invitetext: ['Roju Balam: food, stomach and sleep diary in 1 minute a day. Free.', 'రోజూ బలం: రోజుకు 1 నిమిషంలో తిండి, కడుపు, నిద్ర డైరీ. ఉచితం.'],
+  invite: ['Send this app on WhatsApp', 'ఈ యాప్‌ను వాట్సాప్‌లో పంపండి'], invitetext: ['RojuBalam: food, stomach and sleep diary in 1 minute a day. Free.', 'రోజూ బలం: రోజుకు 1 నిమిషంలో తిండి, కడుపు, నిద్ర డైరీ. ఉచితం.'],
   install: ['Install on this phone', 'ఈ ఫోన్‌లో ఇన్‌స్టాల్ చేయండి'], backup: ['Save a backup file', 'బ్యాకప్ ఫైల్ సేవ్ చేయండి'], restore: ['Open a backup file', 'బ్యాకప్ ఫైల్ తెరవండి'], bnote: ['Photos are not in the backup. Clearing browser data deletes your diary.', 'బ్యాకప్‌లో ఫోటోలు ఉండవు. బ్రౌజర్ డేటా తొలగిస్తే డైరీ పోతుంది.'],
-  badfile: ['This is not a Roju Balam backup', 'ఇది రోజూ బలం బ్యాకప్ కాదు'], restoreq: ['Replace the diary on this phone with this backup?', 'ఈ ఫోన్‌లోని డైరీ స్థానంలో ఈ బ్యాకప్ పెట్టాలా?'], restored: ['Backup opened', 'బ్యాకప్ తెరిచాం'],
+  badfile: ['This is not a RojuBalam backup', 'ఇది రోజూ బలం బ్యాకప్ కాదు'], restoreq: ['Replace the diary on this phone with this backup?', 'ఈ ఫోన్‌లోని డైరీ స్థానంలో ఈ బ్యాకప్ పెట్టాలా?'], restored: ['Backup opened', 'బ్యాకప్ తెరిచాం'],
   wipe: ['Delete everything', 'అన్నీ తొలగించండి'], wipeq: ['Delete your whole diary and photos from this phone? This cannot be undone.', 'ఈ ఫోన్‌లోని డైరీ, ఫోటోలు అన్నీ తొలగించాలా? తిరిగి రావు.'],
   copied: ['Copied', 'కాపీ అయింది'], full: ['Could not save. Phone storage may be full.', 'సేవ్ కాలేదు. ఫోన్ స్టోరేజ్ నిండి ఉండవచ్చు.'], privacy: ['Privacy', 'గోప్యత'], del: ['Delete photo', 'ఫోటో తొలగించు'], less: ['Less', 'తగ్గించు'], moreq: ['More', 'పెంచు'], hours: ['h', 'గం'], stomach: ['Stomach', 'కడుపు'], motions: ['Motions', 'విరేచనం']
 };
