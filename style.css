@@ -40,3 +40,4 @@ nav button[aria-current=page]{background:var(--soft)!important;font-weight:700}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 a{color:var(--teal)}
 .scale.three{grid-template-columns:repeat(3,1fr)}
+.sumrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0}

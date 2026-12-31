@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const T = {
   app: ['Roju Balam', 'రోజూ బలం'], tag: ['Food, stomach and sleep, every day', 'రోజూ 1 నిమిషం: తిండి, కడుపు, నిద్ర'],
   today: ['Today', 'ఈరోజు'], week: ['My week', 'నా వారం'], more: ['More', 'మరిన్ని'], yesterday: ['Yesterday', 'నిన్న'],
@@ -20,7 +20,9 @@ const T = {
   see: ['Please see a doctor today. Do not wait for this diary.', 'దయచేసి ఈరోజే డాక్టర్‌ను కలవండి. ఈ డైరీ కోసం ఆగకండి.'],
   streak: ['Days in a row', 'వరుసగా నమోదైన రోజులు'], done: ['Today is complete. Well done!', 'ఈరోజు పూర్తయింది. శభాష్!'], todo: ['Add food and stomach to complete the day', 'రోజు పూర్తి కావాలంటే తిండి, కడుపు రెండూ నమోదు చేయండి'],
   last7: ['Last 7 days', 'గత 7 రోజులు'], pat: ['Your patterns', 'మీ అలవాట్లు'], need: ['full days logged. Patterns start at 7.', 'పూర్తి రోజులు నమోదయ్యాయి. 7 రోజుల తర్వాత అలవాట్లు కనిపిస్తాయి.'],
-  none: ['No clear pattern yet. Keep logging.', 'ఇంకా స్పష్టమైన తేడా లేదు. నమోదు కొనసాగించండి.'], dayswith: ['Days with', 'ఇవి ఉన్న రోజులు:'], other: ['Other days', 'మిగతా రోజులు'],
+  none: ['No food stands out. Your stomach score was nearly the same with and without each food, or a food was on fewer than 3 days.', 'ఏ ఆహారం వల్లా స్పష్టమైన తేడా కనిపించలేదు. ఆ ఆహారం తిన్న రోజుల్లో, తినని రోజుల్లో కడుపు దాదాపు ఒకేలా ఉంది, లేదా 3 రోజుల కంటే తక్కువ తిన్నారు.'],
+  nonetip: ['Tip: give a real score each day. A pattern shows when the difference is about 1 point or more.', 'చిట్కా: రోజూ నిజమైన స్కోరు ఇవ్వండి. సుమారు 1 పాయింట్ లేదా అంతకంటే ఎక్కువ తేడా ఉంటే అలవాటు కనిపిస్తుంది.'],
+  sum: ['This week', 'ఈ వారం'], fulld: ['Full days', 'పూర్తి రోజులు'], avgg: ['Average stomach', 'సగటు కడుపు స్కోరు'], avgs: ['Average sleep', 'సగటు నిద్ర'], mostly: ['You ate most often', 'ఎక్కువసార్లు తిన్నవి'], dcount: ['days', 'రోజులు'], dayswith: ['Days with', 'ఇవి ఉన్న రోజులు:'], other: ['Other days', 'మిగతా రోజులు'],
   chance: ['This may be chance. Do not stop any food or medicine because of it. Ask a doctor.', 'ఇది యాదృచ్ఛికం కావచ్చు. దీన్ని బట్టి ఏ ఆహారం, మందు ఆపకండి. డాక్టర్‌ను అడగండి.'],
   share: ['Share my 7 days with a doctor', 'నా 7 రోజుల వివరాలు డాక్టర్‌కు పంపండి'], fbq: ['How is this app?', 'ఈ యాప్ ఎలా ఉంది?'], r3: ['Love it', 'చాలా నచ్చింది'], r2: ['Okay', 'పర్వాలేదు'], r1: ['Hard to use', 'కష్టంగా ఉంది'], fbwhat: ['What should we fix first?', 'ముందు ఏం మార్చాలి?'],
   food: ['A food is missing', 'ఒక వంట లేదు'], telugu: ['Telugu is wrong', 'తెలుగు తప్పుగా ఉంది'], scan: ['I want food scan', 'ఫుడ్ స్కాన్ కావాలి'], slow: ['Too many taps', 'ఎక్కువ నొక్కాల్సి వస్తోంది'], bug: ['Something broke', 'ఏదో పనిచేయలేదు'],
@@ -156,10 +158,12 @@ function summary() {
 }
 async function share(text, url) { try { if (navigator.share) return await navigator.share(url ? { text, url } : { text }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text + (url ? ' ' + url : '')); toast(t('copied')); } catch (e) { prompt('', text); } }
 function weekView() {
-  const p = Logic.patterns(S.days, MAP);
+  const p = Logic.patterns(S.days, MAP), k7 = Logic.week(S.days, MAP, realToday), line = (a, b) => h('div', { className: 'sumrow' }, h('span', {}, a), h('b', {}, b));
   return [
+    h('div', { className: 'card' }, h('h2', {}, t('sum')), line('✅ ' + t('fulld'), k7.full + '/7'), k7.gut ? line(FACE[Math.round(k7.gut)] + ' ' + t('avgg'), k7.gut + '/5') : null, k7.sleep ? line('😴 ' + t('avgs'), k7.sleep + ' ' + t('hours')) : null,
+      k7.top.length ? h('p', { style: 'margin:10px 0 0' }, h('span', { className: 'muted' }, t('mostly') + ': '), k7.top.map(([id, n]) => fname({ id }) + ' (' + n + ' ' + t('dcount') + ')').join(', ')) : null),
     h('div', { className: 'card' }, h('h2', {}, t('last7')), last7().map(k => { const d = S.days[k] || { foods: [] }, x = Logic.totals(d, MAP); return h('div', { className: 'weekrow' }, h('span', {}, k.slice(8) + '/' + k.slice(5, 7)), h('span', { className: 'face' }, d.gut ? FACE[d.gut] : '·'), h('span', {}, d.foods.length ? num(x.lo) + '–' + num(x.hi) + ' ' + t('kcal') : '–'), h('span', {}, d.sleep ? '😴 ' + d.sleep : '–')); })),
-    h('div', { className: 'card' }, h('h2', {}, t('pat')), !p.ready ? h('p', {}, p.have + '/7 ' + t('need')) : !p.list.length ? h('p', {}, t('none')) : p.list.map(x => h('p', {}, h('b', {}, t('dayswith') + ' ' + TAGS[x.name][S.lang]), h('br'), t('stomach') + ' ' + x.withAvg + '/5 (' + x.nWith + ') · ' + t('other') + ' ' + x.withoutAvg + '/5 (' + x.nWithout + ')'))),
+    h('div', { className: 'card' }, h('h2', {}, t('pat')), !p.ready ? h('p', {}, p.have + '/7 ' + t('need')) : !p.list.length ? [h('p', {}, t('none')), h('p', { className: 'muted' }, t('nonetip'))] : p.list.map(x => h('p', {}, h('b', {}, t('dayswith') + ' ' + TAGS[x.name][S.lang]), h('br'), t('stomach') + ' ' + x.withAvg + '/5 (' + x.nWith + ') · ' + t('other') + ' ' + x.withoutAvg + '/5 (' + x.nWithout + ')'))),
     p.ready && p.list.length ? h('div', { className: 'card note' }, t('chance')) : null,
     btn(t('share'), () => share(summary()), 'main')
   ];

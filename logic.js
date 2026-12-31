@@ -44,6 +44,14 @@
     return { ready: true, have: full.length, list: list.slice(0, 4) };
   }
 
+  // Simple facts about the last 7 days. Useful even when there is no pattern.
+  function week(days, map, today) {
+    const ds = [0, 1, 2, 3, 4, 5, 6].map(i => days[shift(today, -i)]).filter(Boolean), n = {};
+    const avg = k => { const a = ds.map(d => d[k]).filter(v => v != null); return a.length ? +(a.reduce((s, v) => s + v, 0) / a.length).toFixed(1) : null; };
+    ds.forEach(d => new Set((d.foods || []).map(f => f.id).filter(id => map[id])).forEach(id => { n[id] = (n[id] || 0) + 1; }));
+    return { full: ds.filter(logged).length, gut: avg('gut'), sleep: avg('sleep'), top: Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 3).map(id => [id, n[id]]) };
+  }
+
   // Accepts only data shaped like ours, so a wrong or damaged backup cannot break the app.
   function cleanBackup(o) {
     if (!o || typeof o !== 'object' || o.app !== 'kadupu-diary' || typeof o.days !== 'object' || !o.days) return null;
@@ -63,6 +71,6 @@
     }
     return out;
   }
-  const api = { key, shift, byId, totals, logged, streak, patterns, cleanBackup };
+  const api = { key, shift, byId, totals, logged, streak, patterns, week, cleanBackup };
   if (typeof module !== 'undefined') module.exports = api; else root.Logic = api;
 })(this);
